@@ -987,7 +987,14 @@ and fill every moment with grace, joy and abundance. ✨</textarea>
         bizTag: state.bizTag,
         bizWa: state.bizWa
       };
-      const url = `${location.origin}${location.pathname}#d=${encodePayload(payload)}`;
+      const q = new URLSearchParams();
+      for (const k in payload) {
+        // only send what differs from the default card
+        if (k === "to" || k === "from" || payload[k] !== DEFAULTS[k]) {
+          if (payload[k] || DEFAULTS[k]) q.set(k, payload[k]);
+        }
+      }
+      const url = `${location.origin}${location.pathname}#${q}`;
       el("shareUrlText").textContent = url;
       el("waShareBtn").href = `https://wa.me/?text=${encodeURIComponent(`A special 3D New Year 2027 invitation for ${state.to || "you"} ✨\n${url}`)}`;
       el("shareBox").classList.remove("hidden");
@@ -1084,10 +1091,13 @@ and fill every moment with grace, joy and abundance. ✨</textarea>
       showToast("Link copied to clipboard");
     });
 
-    // Load recipient view from URL hash
-    if (location.hash.startsWith("#d=")) {
+    // Load recipient view from URL hash (short links, plus old #d= links)
+    const DEFAULTS = { ...state };
+    if (/^#(d|to)=/.test(location.hash)) {
       try {
-        const parsed = decodePayload(location.hash.slice(3));
+        const parsed = location.hash.startsWith("#d=")
+          ? decodePayload(location.hash.slice(3))
+          : Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
         Object.assign(state, parsed, { unlocked: true, isRecipientView: true });
         el("inTo").value = state.to || "";
         el("inFrom").value = state.from || "";
