@@ -3,15 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Happy New Year 2027 — A Special Card For You</title>
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://nowtab-greeting.vercel.app/" />
-<meta property="og:title" content="🎁 Happy New Year 2027 — A Special Card For You" />
-<meta property="og:description" content="Tap to open your 3D greeting card. From NOWTAB." />
-<meta property="og:image" content="https://nowtab-greeting.vercel.app/og.png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta name="twitter:card" content="summary_large_image" />
+  <title>nowtab 3D Greet — Happy New Year 2027</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1004,7 +996,7 @@ and fill every moment with grace, joy and abundance. ✨</textarea>
       }
       const url = `${location.origin}${location.pathname}#${q}`;
       el("shareUrlText").textContent = url;
-      el("waShareBtn").href = `https://wa.me/?text=${encodeURIComponent(`🎁 *${state.to || "Dear Friend"}*, aapke liye ek New Year 2027 greeting card hai${state.from ? `\n— *${state.from}* ki taraf se` : ""}\n\n👇 Card kholne ke liye tap karein:\n${url}`)}`;
+      el("waShareBtn").href = `https://wa.me/?text=${encodeURIComponent(`A special 3D New Year 2027 invitation for ${state.to || "you"} ✨\n${url}`)}`;
       el("shareBox").classList.remove("hidden");
     }
 
